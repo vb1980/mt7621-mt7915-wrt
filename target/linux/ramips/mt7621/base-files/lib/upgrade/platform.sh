@@ -110,6 +110,9 @@ platform_do_upgrade() {
 	netgear,wac104|\
 	netgear,wac124|\
 	netis,wf2881|\
+	qihoo360,t6gs|\
+	qihoo360,t6m|\
+	qihoo360,t6u|\
 	raisecom,msg1500-x-00|\
 	sercomm,na502|\
 	sim,ax1800t|\

@@ -129,6 +129,12 @@ ramips_setup_interfaces()
 		ucidef_add_switch "switch0" \
 			"2:lan:2" "3:lan:1" "4:wan" "6u@eth0" "5u@eth1"
 		;;
+	qihoo360,t6gs|\
+	qihoo360,t6m|\
+	qihoo360,t6u)
+		ucidef_add_switch "switch0" \
+			"0:lan" "1:lan" "2:lan" "3:wan" "6u@eth0" "5u@eth1"
+                ;;
 	raisecom,msg1500-x-00)
 		ucidef_add_switch "switch0" \
 			"0:lan:4" "1:lan:3" "2:lan:2" "3:lan:1" "4:wan:5" "6u@eth0" "5u@eth1"
@@ -227,6 +233,9 @@ ramips_setup_macs()
 	haier,har-20s2u1|\
 	hbd,wrl18m4gd|\
 	maipu,mpax18|\
+	qihoo,360-router-t6gs|\
+	qihoo,360-router-t6m|\
+	qihoo,360-router-t6u|\
 	sim,ax1800t|\
 	xiaomi,mi-router-cr660x|\
 	ztt,rx6000)
