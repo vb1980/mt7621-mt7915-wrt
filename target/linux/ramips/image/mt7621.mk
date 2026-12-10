@@ -1107,7 +1107,7 @@ define Device/jcg_q10pro
   DEVICE_VENDOR := JCG
   DEVICE_MODEL := Q10Pro
 endef
-TARGET_DEVICES += jcg_10pro
+TARGET_DEVICES += jcg_q10pro
 
 define Device/jcg_y2
   $(Device/dsa-migration)
