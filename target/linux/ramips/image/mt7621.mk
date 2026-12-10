@@ -397,7 +397,7 @@ define Device/c-life_xg1
 	check-size
   DEVICE_VENDOR := C-Life
   DEVICE_MODEL := XG1
-  DEVICE_PACKAGES := kmod-mt7915-firmware uboot-envtools kmod-usb3
+  DEVICE_PACKAGES := kmod-mt7915 luci-app-mtk wireless-tools uboot-envtools -wpad-openssl kmod-usb3
 endef
 TARGET_DEVICES += c-life_xg1
 
