@@ -91,6 +91,7 @@ platform_do_upgrade() {
 	haier,har-20s2u1|\
 	hbd,wrl18m4gd|\
 	hiwifi,hc5962|\
+	jcg,q10pro|\
 	jcg,q20|\
 	linksys,e5600|\
 	linksys,ea7300-v1|\
