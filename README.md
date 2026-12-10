@@ -1,26 +1,170 @@
-# mt7621-mt7915-wrt
+# 欢迎来到 和乐果 的LEDE_MT7621_MT7915 LEDE源码仓库
+基于<https://github.com/coolsnowwolf/lede>适配
+## 注：自v5.0版本后已弃用237大佬的适配方案（237的mt7621源码已停更许久 且存在不少问题） 换用我自己适配的新版MT7915驱动和MTK无线配置软件（部分汉化）并进行了一些优化
 
-适用于 **MT7621 + MT7975 + MT7905（MT7915 闭源驱动）** 硬件平台的 OpenWrt / ImmortalWrt / LEDE 多源固件源码仓库。
+我编译的固件发布页
+CR660X
+<https://www.right.com.cn/forum/thread-8437285-1-1.html>
+<https://www.heleguo.cn/archives/248>
 
-本仓库采用**多分支独立维护**模式，不同上游底座互不混用，便于各自同步上游更新与管理编译配置。
+## 注意
 
----
+1. **不要用 root 用户进行编译**
+2. 国内用户编译前最好准备好梯子
+3. 默认登陆IP 192.168.1.1 密码 password
 
-## 硬件与驱动说明
+## 编译命令
 
-- **主控 SoC**：MediaTek MT7621（双核四线程 MIPS 1004Kc）
-- **无线射频**：MT7905 + MT7975（Wi-Fi 6 双频方案，一般由 MT7905 搭配 MT7975 射频前端组成 2.4G/5G 并发架构，具体频段分配视具体板级 DTS 与 EEPROM 校准分区而定）
-- **无线驱动**：MediaTek **MT7915 闭源驱动（Proprietary Wi-Fi Driver）**，支持硬件加速（HNAT / PPE）、组播转单播及官方闭源无线特性
+1. 首先装好 Linux 系统，推荐 Debian 或 Ubuntu LTS 22/24
 
----
+2. 安装编译依赖
 
-## 分支结构与上游来源
+   ```bash
+   sudo apt update -y
+   sudo apt full-upgrade -y
+   sudo apt install -y ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
+   bzip2 ccache clang cmake cpio curl device-tree-compiler flex gawk gcc-multilib g++-multilib gettext \
+   genisoimage git gperf haveged help2man intltool libc6-dev-i386 libelf-dev libfuse-dev libglib2.0-dev \
+   libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses5-dev libncursesw5-dev libpython3-dev \
+   libreadline-dev libssl-dev libtool llvm lrzsz libnsl-dev ninja-build p7zip p7zip-full patch pkgconf \
+   python3 python3-pyelftools python3-setuptools qemu-utils rsync scons squashfs-tools subversion \
+   swig texinfo uglifyjs upx-ucl unzip vim wget xmlto xxd xz-utils zlib1g-dev
+   ```
 
-| 分支名称 | 上游底座 | 维护者来源 | 特点与适用场景 |
-| :--- | :--- | :--- | :--- |
-| `main` | — | 本仓库文档 | 存放 `README.md`、硬件说明与公共文档，不包含固件源码 |
-| `immortalwrt-18.06-padavanonly` | ImmortalWrt 18.06 | `padavanonly` | 经典 18.06 内核与软件源，内存占用较低，适合老机型求稳 |
-| `lede-heleguo` | Lean LEDE | `heleguo` | 依托 Lean LEDE 插件生态，常用功能与插件齐全 |
-| `immortalwrt-heleguo` | ImmortalWrt | `heleguo` | 较新 Linux 内核与原生 ImmortalWrt 架构，适合新特性与现代软件包 |
+3. 下载源代码，更新 feeds 并选择配置
 
-> **注意**：三个源码分支基于不同的内核与 feeds 体系，**切勿在不同源码分支之间直接执行 `git merge`**。
+   ```bash
+   git clone https://github.com/Heleguo/lede
+   cd lede
+   ./scripts/feeds update -a
+   ./scripts/feeds install -a
+   make menuconfig
+   ```
+
+4. 下载 dl 库，编译固件
+（-j 后面是线程数，第一次编译推荐用单线程）
+
+   ```bash
+   make download -j8
+   make V=s -j1
+   ```
+
+本套代码保证肯定可以编译成功。里面包括了 R24 所有源代码，包括 IPK 的。
+
+你可以自由使用，但源码编译二次发布请注明我的 GitHub 仓库链接。谢谢合作！
+
+二次编译：
+
+```bash
+cd lede
+git pull
+./scripts/feeds update -a
+./scripts/feeds install -a
+make defconfig
+make download -j8
+make V=s -j$(nproc)
+```
+
+如果需要重新配置：
+
+```bash
+rm -rf .config
+make menuconfig
+make V=s -j$(nproc)
+```
+
+编译完成后输出路径：bin/targets
+
+### 使用 WSL/WSL2 进行编译
+
+由于 WSL 的 PATH 中包含带有空格的 Windows 路径，有可能会导致编译失败，请在 `make` 前面加上：
+
+```bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+```
+
+由于默认情况下，装载到 WSL 发行版的 NTFS 格式的驱动器将不区分大小写，因此大概率在 WSL/WSL2 的编译检查中会返回以下错误：
+
+```txt
+Build dependency: OpenWrt can only be built on a case-sensitive filesystem
+```
+
+一个比较简洁的解决方法是，在 `git clone` 前先创建 Repository 目录，并为其启用大小写敏感：
+
+```powershell
+# 以管理员身份打开终端
+PS > fsutil.exe file setCaseSensitiveInfo <your_local_lede_path> enable
+# 将本项目 git clone 到开启了大小写敏感的目录 <your_local_lede_path> 中
+PS > git clone https://github.com/coolsnowwolf/lede <your_local_lede_path>
+```
+
+> 对已经 `git clone` 完成的项目目录执行 `fsutil.exe` 命令无法生效，大小写敏感只对新增的文件变更有效。
+
+### macOS 原生系统进行编译
+
+1. 安装 macOS Command Line Tools（无需安装完整 Xcode）：
+
+   ```bash
+   xcode-select --install
+   ```
+
+   如果系统已安装 Xcode，可跳过此步骤。
+
+2. 安装 Homebrew：
+
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+3. 使用 Homebrew 安装工具链、依赖与基础软件包：
+
+   ```bash
+   brew unlink awk
+   brew install coreutils diffutils findutils gawk gnu-getopt gnu-tar grep make ncurses pkg-config wget quilt xz
+   brew install gcc@11
+   ```
+
+4. 然后输入以下命令，添加到系统环境变量中：
+
+   - intel 芯片的 mac
+
+   ```bash
+   echo 'export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/findutils/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/gnu-getopt/bin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/gnu-tar/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/grep/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/usr/local/opt/make/libexec/gnubin:$PATH"' >> ~/.bashrc
+   ```
+
+   - apple 芯片的 mac
+
+   ```zsh
+   echo 'export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/gnu-getopt/bin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"' >> ~/.bashrc
+   echo 'export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"' >> ~/.bashrc
+   ```
+
+5. 重新加载一下 shell 启动文件 `source ~/.bashrc`，然后输入 `bash` 进入 bash shell，就可以和 Linux 一样正常编译了
+
+## 特别提示
+
+1. 源代码中绝不含任何后门和可以监控或者劫持你的 HTTPS 的闭源软件， SSL 安全是互联网最后的壁垒，安全干净才是固件应该做到的。
+
+2. 想学习 OpenWrt 开发，但是摸不着门道？自学没毅力？基础太差？怕太难学不会？跟着佐大学 OpenWrt 开发入门培训班助你能学有所成
+报名地址：[点击报名](http://forgotfun.org/2018/04/openwrt-training-2018.html "报名")
+
+3. QCA IPQ60xx 开源仓库地址：<https://github.com/coolsnowwolf/openwrt-gl-ax1800>
+
+4. 存档版本仓库地址：<https://github.com/coolsnowwolf/openwrt>
+
+## 捐贈
+
+如果你觉得此项目对你有帮助，可以捐助我们，以鼓励项目能持续发展，更加完善
+
+ ![star](doc/star.png)
