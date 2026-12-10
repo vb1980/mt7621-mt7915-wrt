@@ -1256,6 +1256,24 @@ define Device/mediatek_ap-mt7621a-v60
 endef
 TARGET_DEVICES += mediatek_ap-mt7621a-v60
 
+define Device/maipu_mpax18
+  $(Device/dsa-migration)
+  $(Device/uimage-lzma-loader)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  KERNEL_SIZE := 5120k
+  UBINIZE_OPTS := -E 5
+  IMAGE_SIZE := 128512k
+  IMAGES += firmware.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+	  check-size
+  DEVICE_VENDOR := MAIPU
+  DEVICE_MODEL := MPAX18
+  DEVICE_PACKAGES += luci-app-mtwifi uboot-envtools
+endef
+TARGET_DEVICES += maipu_mpax18
+
 define Device/mediatek_mt7621-eval-board
   $(Device/dsa-migration)
   BLOCKSIZE := 64k
