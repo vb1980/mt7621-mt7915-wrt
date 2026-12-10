@@ -162,6 +162,11 @@ ramips_setup_interfaces()
 			"1:lan" "4:lan" "0:wan" "6u@eth0" "5u@eth1"
 		ucidef_set_interfaces_lan_wan "eth0 rax0 ra0" "eth1"
 		;;
+	konka,komi-a8)
+		ucidef_set_interfaces_lan_wan "eth0 rax0 ra0" "eth1"
+		ucidef_add_switch "switch0" \
+			"2:lan:1" "3:lan:2" "4:lan:3" "1:wan" "6u@eth0" "5u@eth1"
+		;;
 	netgear,r6220|\
 	netgear,r6260|\
 	netgear,r6350|\
