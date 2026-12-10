@@ -62,6 +62,12 @@ ramips_setup_interfaces()
 		ucidef_add_switch "switch0" \
 			"0:lan:4" "1:lan:3" "2:lan:2" "3:lan:1" "4:wan:5" "6@eth0"
 		;;
+	fcj,g-ax1800-black)
+		ucidef_add_switch "switch0" \
+                        "1:lan:3" "2:lan:2" "3:lan:1" "4:wan" "6u@eth0" "5u@eth1"
+	fcj,g-ax1800-white)
+		ucidef_add_switch "switch0" \
+                        "1:lan" "2:lan" "3:lan" "0:wan" "6u@eth0" "5u@eth1"
 	fcj,g-ax1800-f)
 		ucidef_add_switch "switch0" \
 			"0:lan" "1:lan" "2:lan" "3:wan" "6u@eth0" "5u@eth1"
@@ -196,6 +202,8 @@ ramips_setup_macs()
 		wan_mac=$(mtd_get_mac_ascii u-boot-env wanaddr)
 		label_mac=$wan_mac
 		;;
+	fcj,g-ax1800-black|\
+	fcj,g-ax1800-white|\
 	fcj,g-ax1800-f|\
 	xiaomi,mi-router-cr660x)
 		lan_mac=$(cat /sys/class/net/eth0/address)

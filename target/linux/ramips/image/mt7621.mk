@@ -712,6 +712,44 @@ define Device/elecom_wrc-2533gst2
 endef
 TARGET_DEVICES += elecom_wrc-2533gst2
 
+define Device/fcj_g-ax1800-black
+  $(Device/dsa-migration)
+  $(Device/uimage-lzma-loader)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  KERNEL_SIZE := 5120k
+  UBINIZE_OPTS := -E 5
+  IMAGE_SIZE := 128512k
+  IMAGES += firmware.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+          check-size
+  DEVICE_VENDOR := FCJ
+  DEVICE_MODEL := G-AX1800
+  DEVICE_VARIANT := Black
+  DEVICE_PACKAGES += kmod-mt7915 luci-app-mtk wireless-tools uboot-envtools -wpad-openssl
+endef
+TARGET_DEVICES += fcj_g-ax1800-black
+
+define Device/fcj_g-ax1800-white
+  $(Device/dsa-migration)
+  $(Device/uimage-lzma-loader)
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  KERNEL_SIZE := 5120k
+  UBINIZE_OPTS := -E 5
+  IMAGE_SIZE := 128512k
+  IMAGES += firmware.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+          check-size
+  DEVICE_VENDOR := FCJ
+  DEVICE_MODEL := G-AX1800
+  DEVICE_VARIANT := White
+  DEVICE_PACKAGES += kmod-mt7915 luci-app-mtk wireless-tools uboot-envtools -wpad-openssl
+endef
+TARGET_DEVICES += fcj_g-ax1800-white
+
 define Device/fcj_g-ax1800-f
   $(Device/dsa-migration)
   $(Device/uimage-lzma-loader)
