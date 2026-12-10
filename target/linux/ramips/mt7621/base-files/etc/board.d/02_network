@@ -80,6 +80,12 @@ ramips_setup_interfaces()
 	gnubee,gb-pc2)
 		ucidef_set_interface_lan "lan1 lan2"
 		;;
+	haier,har-20s2u1|\
+	hbd,wrl18m4gd|\
+	sim,ax1800t)
+		ucidef_add_switch "switch0" \
+			"1:lan:3" "2:lan:2" "3:lan:1" "4:wan" "6u@eth0" "5u@eth1"
+		;;
 	hatlab,gateboard-one)
 		ucidef_set_interfaces_lan_wan "eth0 eth1 eth2 eth3 eth4" "eth5"
 		;;
@@ -205,6 +211,9 @@ ramips_setup_macs()
 	fcj,g-ax1800-black|\
 	fcj,g-ax1800-white|\
 	fcj,g-ax1800-f|\
+	haier,har-20s2u1|\
+	hbd,wrl18m4gd|\
+	sim,ax1800t|\
 	xiaomi,mi-router-cr660x)
 		lan_mac=$(cat /sys/class/net/eth0/address)
 		wan_mac=$(mtd_get_mac_binary factory 0x3fffa)
