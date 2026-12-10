@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "mt7621_haier_sim_hbd.dtsi"
+
+/ {
+	compatible = "hbd,wrl18m4gd", "mediatek,mt7621-soc";
+	model = "HBD-WRL18M4GD";
+};
