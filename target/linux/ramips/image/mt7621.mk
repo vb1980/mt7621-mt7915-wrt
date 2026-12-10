@@ -1081,7 +1081,7 @@ define Device/jcg_jhr-ac876m
 endef
 TARGET_DEVICES += jcg_jhr-ac876m
 
-define Device/jcg_q20
+define Device/jcg_q20_q10pro
   $(Device/dsa-migration)
   BLOCKSIZE := 128k
   PAGESIZE := 2048
@@ -1092,11 +1092,21 @@ define Device/jcg_q20
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
   IMAGE/factory.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
 	check-size
-  DEVICE_VENDOR := JCG
-  DEVICE_MODEL := Q20
   DEVICE_PACKAGES := luci-app-mtwifi uboot-envtools
 endef
+
+define Device/jcg_q20
+  $(Device/jcg_q20_q10pro)
+  DEVICE_VENDOR := JCG
+  DEVICE_MODEL := Q20
+endef
 TARGET_DEVICES += jcg_q20
+
+define Device/jcg_q10pro
+  $(Device/jcg_q20_q10pro)
+  DEVICE_VENDOR := JCG
+  DEVICE_MODEL := Q10Pro
+endef
 
 define Device/jcg_y2
   $(Device/dsa-migration)
