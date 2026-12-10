@@ -93,6 +93,7 @@ platform_do_upgrade() {
 	hiwifi,hc5962|\
 	jcg,q10pro|\
 	jcg,q20|\
+	konka,komi-a8|\
 	linksys,e5600|\
 	linksys,ea7300-v1|\
 	linksys,ea7300-v2|\
