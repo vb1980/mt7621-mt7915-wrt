@@ -186,6 +186,12 @@ ramips_setup_interfaces()
 		ucidef_add_switch "switch0" \
 			"0:lan" "1:lan" "2:lan" "3:lan" "4:wan" "6u@eth0" "5u@eth1"
 		;;
+	qihoo360,t6gs|\
+	qihoo360,t6m|\
+	qihoo360,t6u)
+		ucidef_add_switch "switch0" \
+                        "0:lan:2" "1:lan:1" "2:lan:0" "3:wan:4" "6u@eth0" "5u@eth1"
+                ucidef_set_interfaces_lan_wan "eth0 rax0 ra0" "eth1"
 	xiaomi,mi-router-3g|\
 	xiaomi,mi-router-3g-nor)
 		ucidef_set_interfaces_lan_wan "eth0 ra0 rai0" "eth1"
@@ -407,6 +413,13 @@ ramips_setup_macs()
 	ztt,rx6000)
 		lan_mac=$(cat /sys/class/net/eth0/address)
 		wan_mac=$(mtd_get_mac_binary factory 0x3fffa)
+		;;
+	qihoo360,t6gs|\
+	qihoo360,t6m|\
+	qihoo360,t6u)
+		lan_mac=$(cat /sys/class/net/eth0/address)
+		label_mac=$lan_mac
+		wan_mac=$(macaddr_add "$lan_mac" 1)
 		;;
 	xwrt,wr1800k-ax-norplusemmc|\
 	xwrt,wr1800k-ax-nor)

@@ -1598,6 +1598,40 @@ define Device/planex_vr500
 endef
 TARGET_DEVICES += planex_vr500
 
+define Device/qihoo360_t6x
+  $(Device/dsa-migration)
+  $(Device/uimage-lzma-loader)
+  DEVICE_VENDOR := Qihoo 360
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  KERNEL_SIZE := 5120k
+  UBINIZE_OPTS := -E 5
+  IMAGE_SIZE := 128512k
+  IMAGES += firmware.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+	check-size
+  DEVICE_PACKAGES += luci-app-mtwifi uboot-envtools
+endef
+
+define Device/qihoo360_t6gs
+  $(Device/qihoo360_t6x)
+  DEVICE_MODEL := T6GS
+endef
+TARGET_DEVICES += qihoo360_t6gs
+
+define Device/qihoo360_t6m
+  $(Device/qihoo360_t6x)
+  DEVICE_MODEL := T6M
+endef
+TARGET_DEVICES += qihoo360_t6m
+
+define Device/qihoo360_t6u
+  $(Device/qihoo360_t6x)
+  DEVICE_MODEL := T6U
+endef
+TARGET_DEVICES += qihoo360_t6u
+
 define Device/raisecom_msg1500-x-00
   $(Device/dsa-migration)
   $(Device/uimage-lzma-loader)
