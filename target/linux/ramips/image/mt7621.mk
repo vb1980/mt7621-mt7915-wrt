@@ -2693,6 +2693,23 @@ define Device/plasmacloud_pax1800-lite
 endef
 TARGET_DEVICES += plasmacloud_pax1800-lite
 
+define Device/qihoo360_t6x
+  $(Device/nand)
+  $(Device/uimage-lzma-loader)
+  DEVICE_VENDOR := Qihoo360
+  IMAGE_SIZE := 128512k
+  IMAGES += firmware.bin
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+        check-size
+  DEVICE_PACKAGES += kmod-mt7915 luci-app-mtk wireless-tools -wpad-openssl
+endef
+
+define Device/qihoo360_t6gs
+  $(Device/qihoo360_t6x)
+  DEVICE_MODEL := T6GS
+endef
+TARGET_DEVICES += qihoo360_t6gs
+
 define Device/raisecom_msg1500-x-00
   $(Device/nand)
   $(Device/uimage-lzma-loader)

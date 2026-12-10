@@ -25,6 +25,7 @@ ramips_setup_interfaces()
 	jdcloud,re-cp-02|\
 	mercusys,mr70x-v1|\
 	netgear,wax202|\
+	qihoo360,t6gs|\
 	sim,simax1800t|\
 	sim,simax1800u|\
 	tplink,mr600-v2-eu|\
