@@ -1982,16 +1982,26 @@ define Device/jcg_jhr-ac876m
 endef
 TARGET_DEVICES += jcg_jhr-ac876m
 
-define Device/jcg_q20
+define Device/jcg_q20_q10pro
   $(Device/nand)
   $(Device/uimage-lzma-loader)
+  DEVICE_VENDOR := JCG
   IMAGE_SIZE := 91136k
   IMAGES += factory.bin
   IMAGE/factory.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
-	check-size
-  DEVICE_VENDOR := JCG
+        check-size
+  DEVICE_PACKAGES += kmod-mt7915 luci-app-mtk wireless-tools -wpad-openssl
+endef
+
+define Device/jcg_q10pro
+  $(Device/jcg_q20_q10pro)
+  DEVICE_MODEL := Q10Pro
+endef
+TARGET_DEVICES += jcg_q10pro
+
+define Device/jcg_q20
+  $(Device/jcg_q20_q10pro)
   DEVICE_MODEL := Q20
-  DEVICE_PACKAGES := kmod-mt7915-firmware
 endef
 TARGET_DEVICES += jcg_q20
 
