@@ -5,4 +5,4 @@
 / {
 	compatible = "jcg,q20", "mediatek,mt7621-soc";
 	model = "JCG Q20";
-}
+};
