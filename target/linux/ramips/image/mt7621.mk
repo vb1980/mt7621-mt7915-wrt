@@ -3214,6 +3214,20 @@ define Device/tplink_tl-wpa8631p-v3
 endef
 TARGET_DEVICES += tplink_tl-wpa8631p-v3
 
+define Device/tplink_wtc181
+  $(Device/nand)
+  $(Device/uimage-lzma-loader)
+  DEVICE_VENDOR := TP-Link
+  DEVICE_MODEL := WTC181
+  KERNEL_SIZE := 4096k
+  IMAGE_SIZE := 124928k
+  IMAGES += firmware.bin
+  IMAGE/firmware.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | \
+	check-size
+  DEVICE_PACKAGES := kmod-mt7915 luci-app-mtk wireless-tools -wpad-openssl
+endef
+TARGET_DEVICES += tplink_wtc181
+
 define Device/ubnt_edgerouter_common
   $(Device/dsa-migration)
   $(Device/uimage-lzma-loader)
